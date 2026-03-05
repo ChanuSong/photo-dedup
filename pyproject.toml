@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photo-dedup"
+version = "0.1.0"
+description = "OneDrive photo deduplication tool"
+requires-python = ">=3.10"
+dependencies = [
+    "msal>=1.24.0",
+    "requests>=2.31.0",
+    "Pillow>=10.0.0",
+    "imagehash>=4.3.0",
+    "rich>=13.0.0",
+    "tomli-w>=1.0.0",
+    "tomli>=2.0.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "responses>=0.23.0",
+]
+
+[project.scripts]
+photo-dedup = "photo_dedup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

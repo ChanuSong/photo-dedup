@@ -1,0 +1,1 @@
+"""OneDrive photo deduplication tool."""
